@@ -260,7 +260,7 @@ const claudeVersion = (
   }
 }
 
-// A model released after the tables were last updated (e.g. claude-sonnet-5-6)
+// A model released after the tables were last updated (e.g. claude-sonnet-5-7)
 // is priced at the newest known version of its family within the same major
 // version that is not newer than it. Minor releases usually keep pricing, so
 // this beats showing no cost; major releases often reprice, so they get none.
@@ -299,6 +299,30 @@ export const priceFor = (modelId: string): ModelRate | null => {
 // number happens to coincide — keep this table and lookup entirely separate.
 // Prices are Anthropic's published API list prices, used as a labeled estimate.
 const CLAUDE_CODE_RATES: Record<string, ModelRate> = {
+  'claude-fable-5-2': {
+    provider: 'anthropic',
+    input: 8,
+    cachedInput: 0.2,
+    cacheWrite: 10,
+    cacheWrite1h: 16,
+    output: 40
+  },
+  'claude-mythos-5-2': {
+    provider: 'anthropic',
+    input: 8,
+    cachedInput: 0.2,
+    cacheWrite: 10,
+    cacheWrite1h: 16,
+    output: 40
+  },
+  'claude-mythos-5-1': {
+    provider: 'anthropic',
+    input: 10,
+    cachedInput: 0.25,
+    cacheWrite: 12.5,
+    cacheWrite1h: 20,
+    output: 50
+  },
   'claude-fable-5': {
     provider: 'anthropic',
     input: 10,
@@ -332,6 +356,14 @@ const CLAUDE_CODE_RATES: Record<string, ModelRate> = {
     output: 25
   },
   'claude-opus-5-5': {
+    provider: 'anthropic',
+    input: 4,
+    cachedInput: 0.2,
+    cacheWrite: 5,
+    cacheWrite1h: 8,
+    output: 20
+  },
+  'claude-opus-5-6': {
     provider: 'anthropic',
     input: 4,
     cachedInput: 0.2,
@@ -383,12 +415,52 @@ const CLAUDE_CODE_RATES: Record<string, ModelRate> = {
   'claude-sonnet-5-5': {
     provider: 'anthropic',
     input: 2,
-    cachedInput: 0.2,
+    cachedInput: 0.1,
+    cacheWrite: 2.5,
+    cacheWrite1h: 4,
+    output: 10
+  },
+  'claude-sonnet-5-6': {
+    provider: 'anthropic',
+    input: 2,
+    cachedInput: 0.1,
     cacheWrite: 2.5,
     cacheWrite1h: 4,
     output: 10
   },
   'claude-sonnet-4-6': {
+    provider: 'anthropic',
+    input: 3,
+    cachedInput: 0.3,
+    cacheWrite: 3.75,
+    cacheWrite1h: 6,
+    output: 15
+  },
+  'claude-opus-4-1': {
+    provider: 'anthropic',
+    input: 15,
+    cachedInput: 1.5,
+    cacheWrite: 18.75,
+    cacheWrite1h: 30,
+    output: 75
+  },
+  'claude-opus-4': {
+    provider: 'anthropic',
+    input: 15,
+    cachedInput: 1.5,
+    cacheWrite: 18.75,
+    cacheWrite1h: 30,
+    output: 75
+  },
+  'claude-sonnet-4-5': {
+    provider: 'anthropic',
+    input: 3,
+    cachedInput: 0.3,
+    cacheWrite: 3.75,
+    cacheWrite1h: 6,
+    output: 15
+  },
+  'claude-sonnet-4': {
     provider: 'anthropic',
     input: 3,
     cachedInput: 0.3,

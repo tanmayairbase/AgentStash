@@ -159,12 +159,36 @@ describe('priceForClaudeCodeModel', () => {
     expect(priceForClaudeCodeModel('claude-sonnet-5-5')).toEqual({
       provider: 'anthropic',
       input: 2,
-      cachedInput: 0.2,
+      cachedInput: 0.1,
       cacheWrite: 2.5,
       cacheWrite1h: 4,
       output: 10
     })
   })
+
+  it.each([
+    ['claude-fable-5-2', 8, 0.2, 10, 16, 40],
+    ['claude-mythos-5-2', 8, 0.2, 10, 16, 40],
+    ['claude-mythos-5-1', 10, 0.25, 12.5, 20, 50],
+    ['claude-opus-4-1', 15, 1.5, 18.75, 30, 75],
+    ['claude-opus-4', 15, 1.5, 18.75, 30, 75],
+    ['claude-sonnet-4-5', 3, 0.3, 3.75, 6, 15],
+    ['claude-sonnet-4', 3, 0.3, 3.75, 6, 15],
+    ['claude-sonnet-5-6', 2, 0.1, 2.5, 4, 10],
+    ['claude-opus-5-6', 4, 0.2, 5, 8, 20]
+  ])(
+    'returns the published %s rate',
+    (modelId, input, cachedInput, cacheWrite, cacheWrite1h, output) => {
+      expect(priceForClaudeCodeModel(modelId)).toEqual({
+        provider: 'anthropic',
+        input,
+        cachedInput,
+        cacheWrite,
+        cacheWrite1h,
+        output
+      })
+    }
+  )
 
   it('returns the published Claude Haiku 5.5 base rate (prompts up to 100k tokens)', () => {
     expect(priceForClaudeCodeModel('claude-haiku-5-5')).toEqual({
@@ -178,12 +202,12 @@ describe('priceForClaudeCodeModel', () => {
   })
 
   it('falls back to the newest older version in the family and marks it estimated', () => {
-    expect(priceForClaudeCodeModel('claude-sonnet-5-6')).toEqual({
-      ...priceForClaudeCodeModel('claude-sonnet-5-5'),
+    expect(priceForClaudeCodeModel('claude-sonnet-5-7')).toEqual({
+      ...priceForClaudeCodeModel('claude-sonnet-5-6'),
       estimated: true
     })
-    expect(priceForClaudeCodeModel('claude-opus-5-6-20270101')).toEqual({
-      ...priceForClaudeCodeModel('claude-opus-5-5'),
+    expect(priceForClaudeCodeModel('claude-opus-5-7-20270101')).toEqual({
+      ...priceForClaudeCodeModel('claude-opus-5-6'),
       estimated: true
     })
   })
